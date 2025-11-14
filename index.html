@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple E-Shop (Learning)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">Simple E-Shop</div>
+  <nav>
+    <a href="#" data-target="home" class="nav-link active">Home</a>
+    <a href="#" data-target="products" class="nav-link">Products</a>
+    <a href="#" data-target="orders" class="nav-link">Orders</a>
+    <a href="#" data-target="wishlist" class="nav-link">Wishlist</a>
+    <a href="#" data-target="contact" class="nav-link">Contact</a>
+    <a href="#" data-target="about" class="nav-link">About</a>
+  </nav>
+  <div class="auth">
+    <button id="btn-register">Register</button>
+    <button id="btn-login">Login</button>
+    <span id="user-name" hidden></span>
+    <button id="btn-logout" hidden>Logout</button>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="page active">
+    <h1>Welcome</h1>
+    <p>This is a very basic learning demo. Use the menu to navigate.</p>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="page">
+    <h2>Products</h2>
+    <div id="product-list" class="grid"></div>
+  </section>
+
+  <!-- ORDERS -->
+  <section id="orders" class="page">
+    <h2>Your Orders</h2>
+    <div id="orders-list"></div>
+  </section>
+
+  <!-- WISHLIST -->
+  <section id="wishlist" class="page">
+    <h2>Wishlist</h2>
+    <div id="wishlist-list"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="page">
+    <h2>Contact / Customer Care</h2>
+    <form id="contact-form" class="simple-form">
+      <label>Name<input id="contact-name" required></label>
+      <label>Email<input id="contact-email" type="email" required></label>
+      <label>Message<textarea id="contact-message" required></textarea></label>
+      <button type="submit">Send</button>
+    </form>
+    <h3>Reports</h3>
+    <button data-report="order_issue" class="report-btn">Order Issue</button>
+    <button data-report="payment_issue" class="report-btn">Payment Problem</button>
+    <div id="reports-log"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="page">
+    <h2>About</h2>
+    <p>Simple E-Shop created for practice. No real payments — localStorage only.</p>
+  </section>
+</main>
+
+<!-- Simple modal area for Register / Login -->
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <button id="modal-close" class="close">✕</button>
+
+    <!-- Register -->
+    <form id="form-register" class="simple-form hidden">
+      <h3>Register</h3>
+      <label>Full name<input id="reg-name" required></label>
+      <label>Email<input id="reg-email" type="email" required></label>
+      <label>Password<input id="reg-password" type="password" required></label>
+      <label>Confirm Password<input id="reg-confirm" type="password" required></label>
+      <button type="submit">Create account</button>
+    </form>
+
+    <!-- Login -->
+    <form id="form-login" class="simple-form hidden">
+      <h3>Login</h3>
+      <label>Email<input id="log-email" type="email" required></label>
+      <label>Password<input id="log-password" type="password" required></label>
+      <button type="submit">Login</button>
+    </form>
+
+    <!-- Quick message area for reviews -->
+    <div id="modal-message" class="hidden">
+      <h3 id="modal-title"></h3>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
